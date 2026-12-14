@@ -1,8 +1,8 @@
 {
-  "p10": 6.416,
-  "p50": 11.069,
-  "p90": 17.936,
-  "mean": 11.702,
+  "p10": 7.313,
+  "p50": 12.374,
+  "p90": 19.549,
+  "mean": 12.963,
   "unit": "% FDCA/生物质",
-  "benchmark": "FDCA/PEF 首厂起步(Avantium⚠)"
+  "benchmark": "FDCA/PEF 首厂起步(Avantium⚠); 独立整链基准 ~5-25% FDCA/生物质(见 _sources.benchmark)。"
 }

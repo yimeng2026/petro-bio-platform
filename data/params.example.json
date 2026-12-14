@@ -1,6 +1,7 @@
 {
-  "_note": "参数区间取自公开文献(见 sources);模型简化,非全流程;结论为量级示意。",
-  "_benchmark": "FDCA/PEF 首厂起步(Avantium⚠)",
+  "_note": "参数区间取自公开实验文献(见 _sources);模型为纤维素/生物质→HMF→FDCA 三步串联收率 × 折算常数, 简化、非全流程(不含分离损失)。",
+  "_model": "FDCA收率[%/生物质] = hydrolysis * dehydration * oxidation * stoich * 100。stoich=0.6 为折算常数, 见 _sources.stoich。",
+  "_benchmark": "FDCA/PEF 首厂起步(Avantium⚠); 独立整链基准 ~5-25% FDCA/生物质(见 _sources.benchmark)。",
   "_ranges": [
     "hydrolysis",
     "dehydration",
@@ -18,8 +19,39 @@
     "max": 0.6
   },
   "oxidation": {
-    "min": 0.5,
-    "max": 0.9
+    "min": 0.6,
+    "max": 0.95
   },
-  "stoich": 0.6
+  "stoich": 0.6,
+  "_sources": {
+    "hydrolysis": {
+      "value": "0.5-0.9 (纤维素糖化/可及度)",
+      "basis": "纤维素酶解糖化葡萄糖收率常见 70-95%; 含预处理/可及度与半纤维素/木质素稀释后, 木质纤维素有效糖化收率 ~50-90% (OPEFB 实测纤维素→葡萄糖 62%)。",
+      "tier": "peer_reviewed",
+      "url": "https://www.europepmc.org/article/AGR/IND608894406"
+    },
+    "dehydration": {
+      "value": "0.2-0.6 (葡萄糖→HMF, 卡点步)",
+      "basis": "葡萄糖脱水制 HMF 为整链瓶颈: 纯水仅 33-39% (Zhang 2015, Fuel 139:301), 双相优化体系最高 ~61.5-63.1% (Li 2016, Catal.Sci.Technol, THF/H2O-NaCl), OPEFB 实测 48%; 葡萄糖路线普遍 20-60%, 明显低于果糖路线。",
+      "tier": "peer_reviewed",
+      "doi": "10.1039/C6CY00674A"
+    },
+    "oxidation": {
+      "value": "0.6-0.95 (HMF→FDCA)",
+      "basis": "HMF 氧化制 FDCA 收率高: Pt/C 高达 95% (Li 2016); 两/三步催化 93.6% (Kim 2020, Green Chem 22:7070); 酶法 ~91% (纯 HMF)。实际进料含杂质时降至 ~70%, 一锅法 CoCrZ 苯路线整体选择性 74%。下界 0.6 反映真实粗料/一锅法损失。",
+      "tier": "peer_reviewed",
+      "doi": "10.1039/D0GC02258F"
+    },
+    "stoich": {
+      "value": "0.6 (FDCA/生物质 折算常数)",
+      "basis": "以 FDCA(156 g/mol)/脱水葡萄糖单元(162 g/mol)=0.963 质量比, 乘以典型木质纤维素进料的纤维素质量分数 ~0.62, 得 0.963×0.62≈0.60; 用于把'每摩尔葡萄糖单元'折算为'每单位干生物质'。常数与原模型 stoich 键一致, 未改动结构。",
+      "tier": "derived_from_stoichiometry"
+    },
+    "benchmark": {
+      "value": "~5-25% FDCA/干生物质 (独立整链报道)",
+      "basis": "Kim et al. 2020, Green Chem. 22, 7070, DOI 10.1039/D0GC02258F: 纤维素→FDCA 碳收率 38.6%(纤维素基准; 折算 ~60% 纤维素含量生物质 ≈ 23%); OPEFB 真实生物质级联 0.53×0.62×0.48×0.67 ≈ 10% FDCA/生物质; 一锅法 CoCrZ 61.7%(纤维素基准, 甘蔗渣 ~45% 纤维素 → ~28%/生物质)。整链独立报道落在 ~10-25%, 保守带宽取 5-25。",
+      "tier": "peer_reviewed",
+      "doi": "10.1039/D0GC02258F"
+    }
+  }
 }
